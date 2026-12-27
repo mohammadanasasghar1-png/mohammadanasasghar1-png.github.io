@@ -63,8 +63,7 @@ const tab = v => v === 0 ? 'under ' + fmt(M.band) : fmt(v);
 // "finished" was written in turns that finished; "cut-off" in stretches of turns that were cut off, of which only a total is on record.
 // Both are rounded (see `some`), and null where the thread wrote nothing of that kind that day. A turn counts, whole, on the day it began.
 TH.forEach((t, i) => { t.i = i; t.rows = []; t.cp = []; t.pts = []; t.ev = new Map(); });
-// The file does not say which main-chat session started which thread, and holds no count of threads per session: the
-// sessions are listed in the order they ran, so that link would place the start of a thread more finely than by the day.
+// The file does not say which main-chat session started which thread, and holds no count of threads per session.
 // A session carries no size of its own either (tokens written or re-read, clearings) and no model: only the day it began.
 // What the sessions wrote is one total for all of them, F.out_chats.
 // D.daily is [day, [[model, finished, cut-off], ...]]: counts over ALL threads for one day, model by model. They are rounded
@@ -143,6 +142,7 @@ function showTip(html, x, y) {
   tipEl.style.left = lx + 'px'; tipEl.style.top = ly + 'px';
 }
 const hideTip = () => { tipEl.hidden = true; };
+let focusTip = null;   // while a front-page dot has the keyboard focus: the function that places its tip again
 
 // ---------------------------------------------------------------- Fig. 1 geometry
 const cv = $('#brain'), cx = cv.getContext('2d'); let W = 0, H = 0, DPR = 1, G = null;
@@ -357,7 +357,7 @@ function side() {
   for (const d of DAYS) { if (d.t > now) break; out += d.out * share(d, now); }
   if (now >= T_LAST) out = ALL_OUT;         // the day totals are rounded, so they add up to a little more or less than the exact total; the last view shows the exact one
   for (const c of CP) if (c.at <= now) comp++;
-  elx.vT.textContent = nt; elx.vB.textContent = S.busy || 0; elx.vBL.textContent = (S.busy === 1 ? 'thread' : 'threads') + ' that wrote on this day (most inside a working turn at one moment: ' + F.peak_parallel + ')'; elx.vN.textContent = nn; elx.vR.textContent = nr + 1; elx.vC.textContent = comp;
+  elx.vT.textContent = nt; elx.vB.textContent = S.busy || 0; elx.vBL.textContent = (S.busy === 1 ? 'thread' : 'threads') + ' that wrote on this day (most at one moment in the 22 days: ' + F.peak_parallel + ')'; elx.vN.textContent = nn; elx.vR.textContent = nr + 1; elx.vC.textContent = comp;
   elx.vO.textContent = out >= 1e6 ? (out / 1e6).toFixed(1) + ' M' : fmt(out);
   // desk in focus: the thread that wrote most recently, and among several on the same day the one that wrote the most. While playing, each desk is held for a moment so its card can be read.
   if (S.follow && (!S.playing || performance.now() - S.focusAt > 700)) {
@@ -396,6 +396,7 @@ const tl = $('#tl'), scrub = $('#scrub'); let TLX = null;
 const TA = T_FIRST - DAY * 0.4, TB = T_LAST + 1 + DAY * 0.4;
 function buildTimeline() {
   const w = tl.getBoundingClientRect().width, h = 168; if (w < 10) return;
+  const inUse = [...tl.querySelectorAll('.daydot')].indexOf(tl.getRootNode().activeElement);      // the dot that has the keyboard, if one has it
   tl.setAttribute('viewBox', '0 0 ' + w + ' ' + h); tl.innerHTML = '';
   const x = t => (t - TA) / (TB - TA) * w, inv = px => TA + clamp(px / w, 0, 1) * (TB - TA); TLX = {x, inv, w};
   // one bar per day: tokens written that day in finished turns by model family (3 values), then tokens of cut-off stretches by family (3 values)
@@ -425,14 +426,17 @@ function buildTimeline() {
     el('circle', {cx: xx, cy: 11, r: 8, fill: C.ink, 'fill-opacity': 0}, dot);
     el('circle', {cx: xx, cy: 11, r: 4, fill: C.ink}, dot);
     const tipHtml = '<b>Covalent\'s front page for ' + name + '</b>' + esc(d.head) + '<br><span class="mute">' + esc(d.line) + '</span>';
-    const show = () => { const r = dot.getBoundingClientRect(); showTip(tipHtml, r.left, r.bottom); };
-    dot.addEventListener('pointerenter', show); dot.addEventListener('focus', show); dot.addEventListener('pointerleave', hideTip); dot.addEventListener('blur', hideTip);
+    const show = () => { if (!dot.isConnected) { focusTip = null; hideTip(); return; }   // the timeline was drawn again and this dot is gone
+      const r = dot.getBoundingClientRect(); showTip(tipHtml, r.left, r.bottom); };
+    dot.addEventListener('pointerenter', show); dot.addEventListener('focus', () => { focusTip = show; show(); });
+    dot.addEventListener('pointerleave', () => { if (focusTip !== show) hideTip(); }); dot.addEventListener('blur', () => { if (focusTip === show) focusTip = null; hideTip(); });
     const go = () => { stop(); setNow(mid); show(); };
     dot.addEventListener('click', e => { e.stopPropagation(); go(); });
     dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
   el('line', {id: 'ph', x1: 0, x2: 0, y1: 4, y2: base + 12, stroke: C.accent, 'stroke-width': 2}, tl);
   el('circle', {id: 'phk', cx: 0, cy: 4, r: 4.5, fill: C.accent}, tl);
   scrub.min = STILL_MIN; scrub.max = T_LAST; scrub.step = DAY; playhead();
+  if (inUse >= 0) tl.querySelectorAll('.daydot')[inUse].focus({preventScroll: true});             // drawn again: the same dot takes the keyboard back, and its headline with it
 }
 function playhead() { if (!TLX) return; const xx = TLX.x(S.now); const a = $('#ph'), b = $('#phk'); if (a) { a.setAttribute('x1', xx); a.setAttribute('x2', xx); b.setAttribute('cx', xx); } scrub.value = S.now; scrub.setAttribute('aria-valuetext', fDate(S.now)); }
 let dragging = false, press = null;
@@ -534,9 +538,10 @@ cv.addEventListener('pointerleave', () => { S.hover = null; hideTip(); if (!S.pl
 cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), h = hit(e.clientX - r.left, e.clientY - r.top);
   if (h && h.type === 'thread' && !TH[h.i].missing) { S.focus = h.i; S.follow = false; followBtn(); render(); }
   if (h) { S.hover = h; showTip(tipFor(h), e.clientX, e.clientY); draw(); } else { S.hover = null; hideTip(); draw(); } });
-addEventListener('scroll', hideTip, {passive: true});
+addEventListener('scroll', () => { if (focusTip) focusTip(); else hideTip(); }, {passive: true});   // reaching a dot with the Tab key can scroll the page: its tip then moves with it
 $$('.co').forEach(b => b.addEventListener('click', () => { const card = document.getElementById('part-' + b.dataset.part); if (!card) return;   // the nine cards are ordinary page blocks, outside the figures
-  document.querySelectorAll('.x2 .hot').forEach(p => p.classList.remove('hot')); card.classList.add('hot'); card.scrollIntoView({behavior: S.calm ? 'auto' : 'smooth', block: 'center'}); card.setAttribute('tabindex', '-1'); card.focus({preventScroll: true}); }));
+  // a card taller than the window starts under the top bar; any other card comes to the middle
+  document.querySelectorAll('.x2 .hot').forEach(p => p.classList.remove('hot')); card.classList.add('hot'); card.scrollIntoView({behavior: S.calm ? 'auto' : 'smooth', block: card.offsetHeight > innerHeight - 200 ? 'start' : 'center'}); card.setAttribute('tabindex', '-1'); card.focus({preventScroll: true}); }));
 
 // ---------------------------------------------------------------- hands and tables
 { const box = $('#hands'), mx = Math.max(...D.tools.fam.map(f => f.n)), tc = D.tools.tool_calls;
@@ -657,7 +662,10 @@ function buildAll() { resize(); buildTimeline(); buildReplay(); buildSaw(); buil
 let rz = null; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(buildAll, 120); }).observe(document.body);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (G) { leaders(); draw(); } });
 buildAll(); followBtn();
-// the page's "Press play" button leads to Fig. 1 and starts the playback
-document.querySelectorAll('a[href="#days"]').forEach(a => a.addEventListener('click', () => setTimeout(() => { if (!S.playing) play(); }, 700)));
+// the page's "Press play" button leads to Fig. 1 and starts the playback. The drawing sits below a heading, a caption and a key, so
+// unless nearly all of it is in the window by then, the page moves on until it stands under the top bar
+function showDrawing() { const box = $('#brainwrap'), r = box.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+  if (seen < 0.9 * Math.min(r.height, innerHeight - 80)) box.scrollIntoView({behavior: S.calm ? 'auto' : 'smooth', block: 'start'}); }
+document.querySelectorAll('a[href="#days"]').forEach(a => a.addEventListener('click', () => setTimeout(() => { showDrawing(); if (!S.playing) play(); }, 700)));
 window.__brain = {D, S, DAY, setNow, play, stop, get G() { return G; }, hit, tipFor, rpShow, ctxAt, rowAt, ROWS, DAYS};
 })();
