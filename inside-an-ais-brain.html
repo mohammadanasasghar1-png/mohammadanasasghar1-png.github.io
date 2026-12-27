@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an AI&#x27;s Brain | Mohammad Asghar</title>
+<meta name="description" content="An interactive picture of how an AI worked through 22 days of one founder&#x27;s project in December 2026, drawn from its own session records. It shows the context window, compaction, long-term memory, reasoning, tool use, parallel threads, instructions, attention and weights, each explained in plain words and in technical terms. Press play to watch 137 threads and 134 notes appear, or drag to any day.">
+<link rel="canonical" href="https://mohammadanasasghar1-png.github.io/inside-an-ais-brain.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammad Asghar">
+<meta property="og:title" content="Inside an AI&#x27;s Brain | Mohammad Asghar">
+<meta property="og:description" content="An interactive picture of how an AI worked through 22 days of one founder&#x27;s project in December 2026, drawn from its own session records. It shows the context window, compaction, long-term memory, reasoning, tool use, parallel threads, instructions, attention and weights, each explained in plain words and in technical terms. Press play to watch 137 threads and 134 notes appear, or drag to any day.">
+<meta property="og:url" content="https://mohammadanasasghar1-png.github.io/inside-an-ais-brain.html">
+<meta property="og:image" content="https://mohammadanasasghar1-png.github.io/media/brain-still.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="Covalent block library">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..151,300..800&amp;family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+
+
+:root{--u:clamp(.25px,calc(100vw / 1440),1.34px);--m:clamp(1px,calc(100vw / 375),1.5px);
+ --black:#070707;--panel:#0a0d12;--card:#151a22;--card-line:#1d2630;--hair:#1d2630;
+ --sub:#bfc6ce;--label:#8d98a6;--stat:#bfc6ce;--foot:#8d98a6;--cap:#8d98a6;
+ --blue:#1a74bf;--rule:#1a74bf;--g1:#acd0f4;--g2:#5da1e6;--hi1:#0e2a4a;
+ --light1:#e9edf1;--light2:#d5dae0;--dark-ink:#070707;--dark-sub:#2d2925;--footer:#1d2630;--slate:#1d2630;
+ --fig-bg:#0a0d12;--fig-cell:#121a24;--fig-a:#5da1e6;--fig-b:#acd0f4;--fig-deep:#0e2a4a;--fig-hot:#e8a23a;--fig-ink:#bfc6ce;--fig-line:#2a3340}
+.t-dark{color-scheme:dark;--bg:#070707;--ink:#ffffff;--nav:#070707;--head:initial;--sub:#bfc6ce;--label:#8d98a6;--cap:#8d98a6;--fig-bg:#0a0d12;--fig-cell:#121a24;--fig-deep:#0e2a4a;--fig-ink:#bfc6ce;--fig-line:#2a3340;--font:"Noto Sans SC","Source Sans 3","Segoe UI",sans-serif}
+.t-light{color-scheme:light;--bg:#f5f6f7;--ink:#2d2925;--head:#2d2925;--nav:#1d2630;--font:"Roboto Flex","Roboto","Segoe UI",Arial,sans-serif;
+ --sub:#2d2925;--label:#6f7984;--cap:#6f7984;--fig-bg:#e9edf1;--fig-cell:#e9edf1;--fig-deep:#d6e7f9;--fig-ink:#3a4654;--fig-line:#bfc6ce}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4,p,dl,dd,dt,figure,ul,ol{margin:0}
+canvas{display:block;width:100%;aspect-ratio:16/9}
+.skip{position:absolute;left:-9999px}
+.pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;background:var(--blue);color:#ffffff;border:1px solid var(--blue);cursor:pointer;font-family:inherit}
+.pill.ghost{background:transparent;border-color:#ffffff}
+.pill:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--g1);outline-offset:3px}
+.accent{font-weight:700;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:calc(1160*var(--u));margin:0 auto}          
+.scroll{overflow-x:auto}
+.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--r,16/9);width:100%;font-size:13px;letter-spacing:.04em;color:#6f7984;text-align:center;padding:8px;
+ background:repeating-linear-gradient(135deg,rgba(141,152,166,.16) 0 12px,rgba(141,152,166,.08) 12px 24px)}
+.t-light .ph{color:#6f7984}
+img.fill{display:block;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.btn{width:max(150px,calc(198*var(--u)));height:max(48px,calc(68*var(--u)));font-size:max(17px,calc(22.5*var(--u)))}   
+.btn.sm{width:max(140px,calc(195*var(--u)));height:max(44px,calc(61*var(--u)));font-size:max(16px,calc(19.5*var(--u)))} 
+@media(max-width:760px){.btn,.btn.sm{width:calc(130*var(--m));height:calc(38.5*var(--m));font-size:calc(13*var(--m))}}  
+
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;height:max(56px,calc(65*var(--u)));background:var(--nav);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(16px,calc(144*var(--u)))}
+.nav .mark{font-weight:700;font-size:max(17px,calc(19*var(--u)));text-decoration:none;letter-spacing:.01em}
+.nav .links{display:flex;gap:max(18px,calc(36*var(--u)));overflow-x:auto;scrollbar-width:none}
+.nav .links a{flex:none;text-decoration:none;font-size:max(14px,calc(15*var(--u)));line-height:44px}
+.nav .links a:hover{color:var(--g1)}
+.nav .pill{flex:none;font-size:max(13.5px,calc(13.5*var(--u)));min-height:max(36px,calc(35*var(--u)));padding:0 max(18px,calc(22.5*var(--u)))}
+.nav .burger{display:none}
+main{padding-top:max(56px,calc(65*var(--u)))}
+@media(max-width:760px){   
+ .nav{height:calc(50*var(--m));padding:0 calc(24*var(--m))}.nav .links,.nav>.pill{display:none}
+ .nav .burger{display:block;position:relative}
+ .nav .burger summary{list-style:none;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:4px;cursor:pointer}
+ .nav .burger summary::-webkit-details-marker{display:none}
+ .nav .burger summary i{display:block;width:24px;height:3px;background:#e9edf1}
+ .nav .menu{position:absolute;right:calc(-24*var(--m));top:calc(47*var(--m));width:100vw;background:var(--nav);padding:6px calc(24*var(--m)) 16px;border-top:1px solid rgba(255,255,255,.12)}
+ .nav .menu a{display:block;text-decoration:none;font-size:16px;line-height:46px;border-bottom:1px solid rgba(255,255,255,.1)}
+ main{padding-top:calc(50*var(--m))}
+}
+
+
+footer{background:var(--footer);padding:max(32px,calc(52.5*var(--u))) 0 0;color:#d5dae0;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.2fr .8fr 1fr 1fr;gap:max(20px,calc(30*var(--u)));padding:0 max(16px,calc(216*var(--u))) max(28px,calc(48*var(--u)))}
+footer h3{font-size:14px;font-weight:500;color:#ffffff;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px}
+footer a{display:block;text-decoration:none;line-height:32px}
+footer a:hover{color:var(--g1)}
+footer p{line-height:1.55;color:#bfc6ce}
+footer li{line-height:1.5;margin-bottom:6px;color:#bfc6ce}
+footer ul{list-style:none;padding:0;margin:0}
+footer .contacts{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}footer .contacts p{font-size:13px;line-height:2}
+footer .copy{text-align:center;color:#6f7984;font-size:14px;padding:18px 16px;background:#1d2630}
+@media(max-width:760px){   
+ footer{padding-top:calc(26*var(--m))}
+ footer .cols{grid-template-columns:minmax(0,1fr);gap:calc(22*var(--m));padding:0 calc(24*var(--m)) calc(30*var(--m))}
+ footer h3{font-size:18px;font-weight:700;border-bottom:0;padding-bottom:4px}
+ footer a{line-height:38px;border-bottom:1px solid rgba(255,255,255,.1)}
+}
+
+
+.footnote{font-size:13px;color:var(--foot);margin:max(22px,calc(48*var(--u))) auto 0;max-width:86ch;line-height:1.5}
+
+
+.band{padding:max(36px,calc(67.5*var(--u))) max(16px,calc(216*var(--u)));background:var(--band,transparent)}
+.band.white{--band:#ffffff}.band.tint{--band:#f5f6f7}.band.mint{--band:#e7f2f2}.band.lilac{--band:#e2e1ef}.band.night{--band:#121a24;color:#ffffff}
+.band>*+*:not(.shead){margin-top:max(18px,calc(30*var(--u)))}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:max(20px,calc(42*var(--u)))}
+.shead.c{justify-content:center;text-align:center}
+.shead h2{font-weight:600;font-size:max(26px,calc(36*var(--u)));line-height:1.15;color:var(--head,inherit)}
+.band.night .shead h2{color:#ffffff}
+.shead .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue);margin-bottom:10.5px}
+.shead .sub{font-size:16px;color:#4a5563;margin-top:8px}
+.badge{flex:none;background:#e9edf1;color:#4a5563;font-size:13px;font-weight:500;padding:5px 12px;border-radius:24px}
+@media(max-width:760px){.band{padding:calc(36*var(--m)) calc(20*var(--m))}.shead{flex-direction:column;align-items:flex-start}.shead.c{align-items:center}.shead h2{font-size:calc(22*var(--m))}}
+
+
+.ctext{max-width:calc(1008*var(--u));margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:12px}
+.ctext p{font-size:max(15px,calc(18*var(--u)));line-height:1.55}
+.ctext.left{text-align:left}.ctext.small p{font-size:max(14px,calc(15*var(--u)));line-height:1.6}   
+
+
+.sgrid{display:flex;justify-content:space-between;gap:24px;max-width:calc(922*var(--u));margin:0 auto;text-align:left;border-top:1px solid #d5dae0;padding-top:max(20px,calc(40*var(--u)))}
+.sgrid>div{display:flex;flex-direction:column;gap:max(18px,calc(37.5*var(--u)))}
+.sgrid dt{font-size:max(14px,calc(15*var(--u)));font-weight:600;color:var(--head,inherit)}.sgrid dd{font-size:max(13.5px,calc(15*var(--u)));margin-top:12px;line-height:1.5}
+@media(max-width:760px){.sgrid{flex-direction:column}}
+
+
+.cta{display:flex;justify-content:center;padding:max(24px,calc(42*var(--u))) 16px max(32px,calc(60*var(--u)));background:var(--band,transparent)}
+.cta.white{--band:#ffffff}
+
+
+.abstract{max-width:calc(1008*var(--u));margin:0 auto;text-align:left;background:#f5f6f7;border-left:4px solid var(--blue);border-radius:3px;padding:max(16px,calc(24*var(--u))) max(18px,calc(30*var(--u)))}
+.band.tint .abstract{background:#ffffff}
+.abstract h3{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:8px}
+.abstract p{font-size:max(15px,calc(17*var(--u)));line-height:1.65}.abstract p+p{margin-top:12px}
+.byline{font-size:13px;color:var(--cap);letter-spacing:.04em;text-align:center}
+
+
+.opener{background:#0a0d12;color:#ffffff;padding:calc(max(56px,calc(65*var(--u))) + max(24px,calc(44*var(--u)))) max(16px,calc(144*var(--u))) max(24px,calc(44*var(--u)))}
+.opener .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:max(24px,calc(64*var(--u)));align-items:center;max-width:calc(1152*var(--u));margin:0 auto}
+.opener .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:12px}
+.opener h1{font-weight:700;font-size:max(30px,calc(52*var(--u)));line-height:1.1;letter-spacing:-.01em}
+.opener .line{font-size:max(16px,calc(20*var(--u)));line-height:1.55;color:rgba(255,255,255,.82);margin-top:max(12px,calc(20*var(--u)))}
+.opener .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:max(18px,calc(32*var(--u)))}
+.opener .acts .pill{padding:12px 26px;font-size:16px;font-weight:600}
+.opener .acts .pill.ghost{background:transparent;border-color:rgba(255,255,255,.7);color:#ffffff}
+.opener .tabs{display:flex;gap:18px;list-style:none;padding:0;margin-top:max(16px,calc(28*var(--u)));font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.opener .pic{position:relative;height:min(36vh,calc(360*var(--u)));min-height:200px;border-radius:6px;overflow:hidden;background:#0a0d12}
+.opener .pic canvas{width:100%;height:100%;aspect-ratio:auto}
+.opener .note{position:absolute;right:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.6)}
+@media(max-width:860px){.opener .in{grid-template-columns:minmax(0,1fr);gap:18px}.opener .pic{height:120px;min-height:0}.opener h1{font-size:28px}.opener .line{font-size:15px}.opener .acts .pill{padding:10px 18px;font-size:15px}.opener .tabs{display:none}}
+
+
+.kf{max-width:calc(1008*var(--u));margin:0 auto;text-align:left}
+.kf table{width:100%;border-collapse:collapse;font-size:max(14px,calc(16*var(--u)))}
+.kf caption{caption-side:top;text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cap);padding-bottom:8px}
+.kf th,.kf td{padding:10px 12px;border-bottom:1px solid var(--light2);vertical-align:top;line-height:1.45}
+.kf thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cap);font-weight:600;border-bottom:2px solid var(--blue)}
+.kf tbody th{font-weight:600;color:var(--head);width:34%}
+.kf td.v{font-weight:700;color:var(--head);white-space:nowrap}
+.kf .src{font-size:13px;color:var(--cap);margin-top:8px}
+@media(max-width:760px){.kf thead{display:none}.kf tr{display:block;padding:10px 0;border-bottom:1px solid var(--light2)}
+ .kf th,.kf td,.kf tbody th{display:block;border:0;padding:2px 0;width:auto}.kf td.v{white-space:normal}}
+
+
+.x2{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:max(14px,calc(20*var(--u)));text-align:left}
+.x2card{background:#ffffff;border:1px solid var(--light2);border-radius:3px;padding:max(16px,calc(22*var(--u)));display:flex;flex-direction:column;gap:10px;scroll-margin-top:96px}
+.x2card.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.x2card:focus{outline:none}
+.x2k{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--cap)}
+.x2tag{flex:none;font-size:11.5px;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+.x2tag.m{background:#eef5fc;color:#0e3d6b}.x2tag.i{background:#fdf5e7;color:#6e4510}
+.x2card h3{font-size:max(19px,calc(22*var(--u)));font-weight:600;line-height:1.25;color:var(--head)}
+.x2card p{font-size:max(14.5px,calc(15.5*var(--u)));line-height:1.55}
+.x2l{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--cap);margin-bottom:3px}
+.x2t{color:#4a4541;border-top:1px solid var(--light2);padding-top:10px}
+.x2f{margin-top:auto;border-top:1px solid var(--light2);padding-top:10px}
+.x2f b{display:block;font-size:max(19px,calc(22*var(--u)));line-height:1.2;color:var(--head)}
+@media(max-width:1020px){.x2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.x2{grid-template-columns:minmax(0,1fr)}}
+
+
+.capbelow{display:flex;flex-direction:column;height:100%;margin:0}
+.capbelow img{display:block;flex:1 1 auto;min-height:0;width:100%;object-fit:contain}
+.capbelow figcaption{flex:none;padding:4px 10px 7px;font-size:12px;line-height:1.3;color:rgba(255,255,255,.7);text-align:right}
+@media(max-width:860px){.capbelow img{object-fit:cover}}   
+
+
+.figplate{display:block;margin-left:calc(-1*max(16px,calc(216*var(--u))));margin-right:calc(-1*max(16px,calc(216*var(--u))))}
+@media(max-width:760px){.figplate{margin-left:calc(-20*var(--m));margin-right:calc(-20*var(--m))}}
+
+.band.night .shead .sub{color:#bfc6ce}.band.night .shead .eyebrow{color:#acd0f4}
+
+</style>
+</head>
+<body class="t-light">
+<header class="nav"><a class="mark" href="index.html">Mohammad Asghar</a><nav class="links" aria-label="Sections"><a href="articles.html">Articles</a><a href="visualizations.html">Visualizations</a><a href="about.html">About</a></nav><a class="pill" href="https://covalentnpu.com/" target="_blank" rel="noopener">Covalent</a><details class="burger"><summary aria-label="Menu"><i></i><i></i><i></i></summary><div class="menu"><a href="articles.html">Articles</a><a href="visualizations.html">Visualizations</a><a href="about.html">About</a><a href="https://covalentnpu.com/" target="_blank" rel="noopener">Covalent</a></div></details></header><a class="skip" href="#main">Skip to content</a><main id="main"><section class="opener"><div class="in"><div class="words"><p class="eyebrow">Visualization · December 26, 2026</p><h1>Inside an AI&#x27;s Brain</h1><p class="line">Twenty-two days of work with AI, redrawn from its own session records.</p><div class="acts"><a class="pill btn" href="#days">Press play</a><a class="pill btn ghost" href="#method">The method</a></div></div><div class="pic"><figure class="capbelow"><img src="media/brain-still.jpg" alt="A brain seen from above: a library of project notes on the left and working threads on the right"><figcaption>Still from Fig. 1</figcaption></figure></div></div></section><section class="band white" id="abstract"><div class="abstract"><h3>Abstract</h3><p>An AI model is usually judged by its answers, not by how it gets through a month of work. For the first 22 days of Covalent, from December 4 to December 26, 2026, Mohammad Asghar did the company&#x27;s work with AI as his main tool. He set the work, 137 threads of it, each thread a separate conversation with its own task, and steered it with 75 standing rules. The tool&#x27;s own session records count every token, a piece of a word, that it read and wrote. This page presents those records as one picture, a brain seen from above with a library of 134 project notes on one side and 137 working desks on the other. The records show that the AI re-read 5.84 billion tokens from its cache, a saved copy of text it had already read, to write 22.6 million, 258 read for each one written; that a desk about three-quarters full was cleared and replaced by a summary 143 times, in 44 of the threads; and that 36.5% of the bytes in the notes sat beyond their note&#x27;s first 4,096 bytes, while only those first 4,096 load when a note is recalled. Three days earlier that share was 42.7%.</p><p>Seven of the nine parts shown are measured from the records. Attention and weights appear in no record, so those two are drawn as illustrations and labelled as such. Each part is explained twice: first in plain words with an everyday picture, then in the terms an engineer would use. The picture works in whole days and rounds the counts for one thread or for one day. It gives no time of day, and no single working turn apart from the first request, which Fig. 2 replays step by step. What it leaves out on purpose, and what a reader can still work out from it, is listed under How This Was Built.</p></div><p class="byline">Mohammad Asghar · records read December 26, 2026</p></section><section class="band night" id="days"><div class="shead c"><div><p class="eyebrow">Fig. 1</p><h2>The 22 Days</h2><p class="sub">One library and 137 working desks. Press play, or drag to any day.</p></div></div><div class="figplate" data-brain-figure="days"><template shadowrootmode="open"><style>
+:host{display:block;color-scheme:dark;
+  --ground:#070707; --plate:#0a0d12; --card:#151a22; --card2:#121a24; --line:#2a3340; --line2:#1d2630;
+  --ink:#ffffff; --soft:#bfc6ce; --mute:#8d98a6; --faint:#6f7984;
+  --m1:#5da1e6; --m2:#c98420; --m3:#8d98a6; --loss:#d64550; --paper:#e9edf1; --accent:#acd0f4; --deep:#0e2a4a;
+  --f-display:"Roboto Flex","Source Sans 3",system-ui,sans-serif;
+  --f-text:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --gut:max(16px,3.2vw);
+  --bar:max(56px,calc(65*var(--u,1px)));          
+}
+@media(max-width:760px){:host{--bar:calc(50*var(--m,1px))}}
+*{box-sizing:border-box;min-width:0}
+.fig{color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.55;font-weight:400;font-style:normal;letter-spacing:normal;font-variation-settings:normal;text-align:left;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+p{margin:0 0 12px;max-width:70ch;color:var(--soft)}
+a{color:var(--accent)}
+h3{font-family:var(--f-display);margin:0;font-weight:560;text-wrap:balance;font-size:19px;line-height:1.25;font-variation-settings:"wdth" 112}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 110}
+.plate,.co,.k{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-variation-settings:"wdth" 112;color:var(--mute)}
+.plate b{color:var(--accent);font-weight:600}
+button,select,input{font-family:var(--f-text);font-size:15px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.tag{display:inline-block;font-family:var(--f-display);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.tag.m{background:var(--deep);color:var(--accent);border:1px solid #145a96}
+.tag.i{border:1px dashed var(--mute);color:var(--soft)}
+.cap{max-width:78ch;font-size:16.5px;margin-bottom:16px}
+.cap .tag{margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card .k{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 8px;max-width:none}
+.panel{background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel svg{display:block;width:100%}
+.panel h3{margin-bottom:4px}
+.tlbox{margin-top:14px;background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#081a2e;border-color:var(--accent);font-weight:600}
+.btn[aria-pressed=true]{background:var(--deep);border-color:var(--accent);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute);margin-top:12px}
+.legend.key1{margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.sw.ring{background:none;border:2px solid var(--m1)}
+.sw.sq{border-radius:2px}
+.sw.ring.dash{border-style:dashed}
+.sw.sq.hatch{background:repeating-linear-gradient(45deg,var(--m2) 0 2px,transparent 2px 4px);border:1px solid var(--m2)}
+.sub{font-size:14.5px;color:var(--mute);max-width:86ch}
+.sub b{color:var(--soft);font-weight:600}
+svg text{font-family:var(--f-display);font-size:11.5px;fill:#8d98a6;font-variation-settings:"wdth" 106}
+svg text.hi{fill:#ffffff}
+svg text.halo{paint-order:stroke;stroke:#0a0d12;stroke-width:4px;stroke-linejoin:round}
+select.pick{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+.lab{font-family:var(--f-display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block}
+.err{padding:14px;border:1px solid var(--loss);border-radius:10px;color:var(--soft)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:18px;align-items:start}
+@media(max-width:1020px){.stage{grid-template-columns:minmax(0,1fr)}}
+.brainwrap{position:relative;background:var(--plate);border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:10/9.6;touch-action:pan-y}
+@media(max-width:640px){.brainwrap{aspect-ratio:10/14}}
+.brainwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.co{position:absolute;background:none;border:0;padding:6px 8px;text-align:left;cursor:pointer;line-height:1.25;max-width:46%}
+.co b{display:block;color:var(--ink);font-weight:600}
+.co i{display:block;font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--f-text);font-size:13.5px;color:var(--mute)}
+.co:hover b{color:var(--accent)}
+.co.r{text-align:right}
+.co.c{text-align:center;transform:translateX(-50%)}
+@media(max-width:640px){.co{font-size:10.5px;padding:4px 6px}.co i{font-size:12px}.co .lg{display:none}}
+.side{display:grid;gap:12px}
+@media(min-width:1021px){.side{position:sticky;top:calc(var(--bar) + 14px)}}
+@media(max-width:1020px) and (min-width:700px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .desk{grid-column:1/-1}}
+.now .date{font-family:var(--f-display);font-size:34px;line-height:1;font-variation-settings:"wdth" 120;font-weight:560}
+.now .time{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.now .head{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.now .head b{color:var(--ink);font-weight:600}
+.now .rule{font-size:14px;color:var(--mute);margin:8px 0 0}
+.now .rule q{color:var(--soft);font-style:italic}
+.vit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.vit div{border-top:1px solid var(--line);padding-top:6px}
+.vit .num{display:block;font-size:24px;line-height:1.1;font-weight:560}
+.vit span{font-size:13.5px;color:var(--mute);line-height:1.3;display:block}
+.desk h3{font-size:16px;margin-bottom:2px}
+.desk .meta{font-size:13.5px;color:var(--mute);margin:0 0 10px}
+.gauge{position:relative;height:22px;background:var(--plate);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;width:0;background:var(--m1);border-radius:5px 3px 3px 5px}
+.gauge u{position:absolute;top:-2px;bottom:-2px;left:76.8%;width:0;border-left:2px dotted var(--loss)}
+.gauge s{position:absolute;top:0;bottom:0;width:22%;left:-30%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));text-decoration:none;animation:sweep 3.6s linear infinite}
+@keyframes sweep{from{left:-30%}to{left:108%}}
+.fig.calm .gauge s{animation:none;left:39%}
+.fig.motion .gauge s{animation:sweep 3.6s linear infinite}
+.gl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:13px;color:var(--mute);margin-top:4px}
+.gl span:first-child{white-space:nowrap}
+.desk svg{display:block;width:100%;height:74px;margin-top:8px}
+.desk .small{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.linkbtn{background:none;border:0;color:var(--accent);padding:8px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ctrl .spacer{flex:1}
+.ctrl label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;min-height:44px}
+#tl{display:block;width:100%;height:168px;cursor:ew-resize;touch-action:pan-y}
+#tl .daydot{cursor:pointer}
+#scrub{width:100%;accent-color:#acd0f4;height:28px;margin:2px 0 0}
+.stamp{display:none;margin:0 0 8px;color:var(--mute);font-size:15px}
+.stamp b{color:var(--ink);font-size:22px;font-weight:560;margin-right:6px}
+@media(max-width:1020px){.stamp{display:block}}
+.hands{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:8px 22px}
+.hand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;font-size:14.5px;color:var(--soft)}
+.hand .bar{grid-column:1/-1;height:6px;background:var(--line2);border-radius:3px;overflow:hidden}
+.hand .bar i{display:block;height:100%;background:var(--paper);border-radius:3px}
+.hand small{grid-column:1/-1;color:var(--faint);font-size:12.5px}
+details.data{margin-top:16px;border-top:1px solid var(--line2);padding-top:10px}
+details.data summary{cursor:pointer;color:var(--accent);font-size:15px;min-height:40px;display:flex;align-items:center}
+.tablewrap{overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;color:var(--soft)}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--card);color:var(--mute);font-weight:500}
+@media(prefers-reduced-motion:reduce){.gauge s{animation:none;left:39%}}
+</style>
+<div class="fig" data-fig="days"><div class="wrap">
+  <p class="cap"><span class="tag m">Measured</span> The brain is seen from above, front at the top. The left half is the library: one pale dot for each of the 134 project notes. The right half is the desks: one ring for each of the 137 threads, each a separate conversation with its own task. Down the middle run the 30 sessions of the project's main chat, which handed the work out. Both halves run from front to back by date: the notes and threads of the first days sit at the front, those of the last days at the back. The figure works in whole days, Eastern time: a thread's work is added up day by day, the numbers for one thread or for one day are rounded, and no time of day is shown. The outline of the brain is only a frame.</p>
+  <div class="stage">
+    <div>
+      <div class="legend key1" aria-label="How to read the figure">
+        <span><i class="sw ring"></i>ring = one desk, all the same size (500,000 tokens)</span>
+        <span><i class="sw" style="background:var(--m1)"></i>disc = tokens on that desk now, blue for models A and D, two versions of one model</span>
+        <span><i class="sw" style="background:var(--m2)"></i>amber for models B and C, two versions of another</span>
+        <span><i class="sw ring dash"></i>dashed ring = a day written only in turns that were cut off</span>
+        <span><i class="sw" style="background:var(--loss)"></i>red notch = one clearing; red rim on a note = the part past the first 4,096 bytes</span>
+        <span><i class="sw" style="background:var(--paper)"></i>pale dot = one note, area by size; a thin line = one note names another</span>
+        <span><i class="sw sq" style="background:var(--ink);transform:rotate(45deg)"></i>diamond = one main-chat session, the newest one lit; a white ring = a thread starts</span>
+        <span><i class="sw sq" style="background:var(--mute)"></i>a model's letter on the slab lights up on each day it wrote on; the slab itself is an Illustration</span>
+      </div>
+      <div class="brainwrap" id="brainwrap">
+        <canvas id="brain" role="img" aria-label="Top view of a brain made of data. Left half: 134 project notes. Right half: 137 threads, each a ring that fills with its context. Middle: 30 main-chat sessions. The tables under the figure list every thread and every note."></canvas>
+        <button class="co" data-part="memory" style="left:2%;top:15%"><b><span class="lg">Long-term </span>memory</b><i>the library</i></button>
+        <button class="co r" data-part="context" style="right:2%;top:15%"><b>Context<span class="lg"> windows</span></b><i>the desks</i></button>
+        <button class="co c" data-part="instructions" style="left:50%;top:.6%"><b>Instructions</b><i>the compass: the founder's rules</i></button>
+        <button class="co" data-part="threads" style="left:2%;bottom:15.5%"><b>Main chat</b><i>the chain down the middle</i></button>
+        <button class="co r" data-part="weights" style="right:2%;bottom:15.5%"><b>Weights</b><i><span class="lg">the bedrock · </span>Illustration</i></button>
+      </div>
+      <div class="tlbox">
+        <p class="stamp" aria-hidden="true"><b class="num" id="stampDate">Dec 26</b> <span id="stampTime">Saturday</span></p>
+        <div class="ctrl">
+          <button class="btn pri" id="play" aria-pressed="false">▶ Play the 22 days</button>
+          <button class="btn" id="prevDay" aria-label="Back one day">‹ Day</button>
+          <button class="btn" id="nextDay" aria-label="Forward one day">Day ›</button>
+          <button class="btn" id="toFirst">First request</button>
+          <button class="btn" id="toBusy">Busiest day</button>
+          <button class="btn" id="toEnd">Last reading</button>
+          <span class="spacer"></span>
+          <label>Speed <select class="pick" id="speed" aria-label="Playback speed"><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="3">Fast</option></select></label>
+          <label><input type="checkbox" id="calm"> Reduce motion</label>
+        </div>
+        <svg id="tl" role="img" aria-label="Timeline, Dec 4 to Dec 26: tokens written on each day, by model family, with clearings and Covalent's public front pages marked"></svg>
+        <input type="range" id="scrub" min="0" max="100" step="1" value="100" aria-label="Day shown, from the first request to the last reading">
+        <div class="legend">
+          <span><i class="sw sq" style="background:var(--m1)"></i>Models A and D</span>
+          <span><i class="sw sq" style="background:var(--m2)"></i>Models B and C</span>
+          <span><i class="sw sq" style="background:var(--m3)"></i>Model E, a smaller one that wrote alongside</span>
+          <span><i class="sw sq hatch"></i>striped = written in turns that were cut off</span>
+          <span><i class="sw sq" style="background:var(--loss)"></i>red tick = a clearing, spaced evenly within its day</span>
+          <span><i class="sw" style="background:var(--ink)"></i>dot = a day with a front page on the Covalent website; hover or tap it</span>
+        </div>
+        <p class="sub" style="margin-top:10px">Bars: tokens written in threads on each day. What each model wrote on a day is rounded to the nearest 5,000, and a bar is the sum of those rounded counts. A working turn counts, whole, on the day it began, and so do a clearing inside it and the desk reading at its end. Striped bars were written in turns that stopped before they finished: 3.5 million tokens, 16.4% of the 21.3 million written in threads. Only their total is on record. The first and the last day are part days.</p>
+      </div>
+    </div>
+    <aside class="side" aria-live="off">
+      <div class="card now">
+        <p class="k"><span>The day shown</span><span class="tag m">Measured</span></p>
+        <div class="date" id="nowDate">Dec 26</div>
+        <p class="time" id="nowTime">Saturday</p>
+        <p class="head" id="nowHead"></p>
+        <p class="rule" id="nowRule"></p>
+      </div>
+      <div class="card">
+        <p class="k"><span>So far, to the end of this day</span><span class="tag m">Measured</span></p>
+        <div class="vit">
+          <div><b class="num" id="vThreads">137</b><span>threads started, of 137</span></div>
+          <div><b class="num" id="vBusy">0</b><span id="vBusyL">threads that wrote on this day (most inside a working turn at one moment: 11)</span></div>
+          <div><b class="num" id="vNotes">134</b><span>notes with a save on record, of 134</span></div>
+          <div><b class="num" id="vRules">75</b><span>rules from the founder, of 75</span></div>
+          <div><b class="num" id="vOut">21.3 M</b><span>tokens written in threads, of 21.3 million</span></div>
+          <div><b class="num" id="vComp">143</b><span>clearings (compactions), of 143</span></div>
+        </div>
+      </div>
+      <div class="card desk">
+        <p class="k"><span>Desk in focus <span class="tag m">Measured</span></span><button class="linkbtn" id="follow" aria-pressed="true">Following the action</button></p>
+        <h3 id="dTitle"></h3>
+        <p class="meta" id="dMeta"></p>
+        <div class="gauge" aria-hidden="true"><i id="dFill"></i><s id="dSpot"></s><u></u></div>
+        <div class="gl"><span><b class="num" id="dTok" style="color:var(--ink)">0</b> of 500,000 tokens</span><span>dotted line: 384,000, the size near which most clearings start</span></div>
+        <svg id="dSpark" viewBox="0 0 320 74" preserveAspectRatio="none" role="img" aria-label="This desk's token count over its life"></svg>
+        <p class="small" id="dMore"></p>
+        <p class="small"><span class="tag i">Illustration</span> The pale band sweeping the desk stands for attention, the step that picks which tokens matter for the next word. No record holds it.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="tlbox">
+    <p class="plate" style="margin:0 0 4px;max-width:none"><b>Hands</b> · tool use · <span class="tag m">Measured</span> in a sample of 19 of 137 threads</p>
+    <p class="sub">1,713 tool calls across 1,044 model calls, 1.6 per call. The sample is every sixth thread by start time; four long threads that the count landed on were skipped to keep the reading short. None of the 38 threads that wrote the most is in it, and the sample holds 3.3% of the tokens written in threads. So read the shares below as a picture of the smaller threads, not of the biggest ones.</p>
+    <div class="hands" id="hands"></div>
+  </div>
+  <details class="data"><summary>Show the figure's data as tables</summary>
+    <p class="sub">Threads, by the day they started and, within a day, from the one that wrote most to the one that wrote least. Tokens written and re-read come from each thread's own record, rounded to the nearest 5,000; for three threads whose turns add up to a little more than that record, the sum of the turns is the count shown as written. A desk reading is rounded to the nearest 1,000. So the columns add up to a little more or less than the totals on this page, which are exact. A thread's working turns are added up by the day, not listed one by one, and no time of day is given. The tables leave out what only the figure shows: each day's writing, the rules, the main-chat sessions and which note names which.</p>
+    <div class="tablewrap"><table id="tThreads"></table></div>
+    <p class="sub" style="margin-top:14px">Notes, in the order they are placed in the figure: by the day of their first save on record and, within a day, from the largest to the smallest. Only each note's last save is kept, so a note may be older than its first save on record. Sizes are exact; dates are days.</p>
+    <div class="tablewrap"><table id="tNotes"></table></div>
+  </details>
+</div></div>
+</template></div></section><section class="band tint" id="parts"><div class="shead c"><div><p class="eyebrow">Plain words and AI terms</p><h2>Nine Parts, Explained Twice</h2><p class="sub">Seven measured, two illustrated. A label on the brain jumps to its card.</p></div></div><div class="x2" style="--n:3"><article class="x2card" id="part-context"><p class="x2k"><span>The desk that fills up</span><span class="x2tag m">Measured</span></p><h3>Context window</h3><p class="x2p"><span class="x2l">Plain</span>Everything the AI can use to write its next word has to be on one desk: the request, the rules, the files it opened, what its tools brought back, and its own earlier words in that thread. It does not glance at the desk and remember it. Before every step it reads the whole desk again from the top. Picture a timed standardized test where only what is on the desk may be used, and all of it is read again before each answer.</p><p class="x2t"><span class="x2l">Technical</span>The context window is the model&#x27;s whole input for one call: system prompt, tool definitions, the conversation and tool results. The model keeps no state between calls, so each call sends the full context again. A prompt cache makes the repeat quick, but the whole context is still read on every call. Limit here: 500,000 tokens per session.</p><p class="x2f"><span class="x2l">On record</span><b>5.84 billion</b>tokens re-read from cache to write 22.6 million: 258 read for each one written (232 in threads and 663 in the main chat). 97.1% of the 6.01 billion tokens taken in came from the cache.</p></article><article class="x2card" id="part-compaction"><p class="x2k"><span>The desk being cleared</span><span class="x2tag m">Measured</span></p><h3>Compaction</h3><p class="x2p"><span class="x2l">Plain</span>When a desk is about three-quarters full, the model writes a summary of what is on it, the pages are cleared, and work goes on from the summary. Cricket picture: the scorecard is kept and the ball-by-ball footage is thrown away. The score and who is batting are still known. How each ball moved is not.</p><p class="x2t"><span class="x2l">Technical</span>When the context nears a set size (384,000 tokens here), the system has the model summarise the conversation and replaces the history with that summary. Anything the summary drops can come back only from files, notes or a fresh look at the source. Each clearing leaves a marker in the record with the token count before and after.</p><p class="x2f"><span class="x2l">On record</span><b>143 clearings</b>in 44 of 135 threads, 27 of them in the thread that wrote the most. A desk went from 385,207 tokens to 50,302 (medians), against a limit of 500,000. Together the clearings took 47.7 million tokens off the desks, against 17.5 million tokens those 44 threads wrote.</p></article><article class="x2card" id="part-memory"><p class="x2k"><span>The library of linked notes</span><span class="x2tag m">Measured</span></p><h3>Long-term memory</h3><p class="x2p"><span class="x2l">Plain</span>Nothing on a desk outlives its thread. What lasts is what gets written down: notes in a shared folder, and the project&#x27;s files. Every new thread starts with the index of those notes already on its desk. Cricket picture: the team scorebook in the dressing room. Each new batsman is handed its contents page before walking out, and anything that was never written in the book leaves with the last one.</p><p class="x2t"><span class="x2l">Technical</span>Memory here is a folder of plain-text notes plus an index that points to 129 of the 134 notes. The index (16,157 bytes) loads at the start of a session, and notes are fetched with a tool call when needed. This is retrieval, not learning: no weight changes.</p><p class="x2f"><span class="x2l">On record</span><b>134 notes</b>holding 658,323 bytes on Dec 26, against 83 notes and 441,453 bytes in a snapshot taken on Dec 23. In the tool sample, 16 of 19 threads went on to open at least one note.</p></article><article class="x2card" id="part-reasoning"><p class="x2k"><span>Pulses</span><span class="x2tag m">Measured</span></p><h3>Reasoning</h3><p class="x2p"><span class="x2l">Plain</span>Before it answers or acts, the model often works things out in private first. Picture the scratch paper in a timed standardized test: it shapes the answer, and the examiner collects only the answer sheet. The records count the scratch paper, in tokens and sometimes in seconds, and keep none of its text. In Fig. 1 a pulse marks a day on which a thread wrote, and it is stronger the more the thread wrote that day. How much of the writing was thinking is counted here for the 22 days as a whole, never for one thread or one day. Fig. 2 gives the seconds of thinking in each call of the first request. No picture shows what the thinking said.</p><p class="x2t"><span class="x2l">Technical</span>Extended thinking: the model produces reasoning tokens ahead of its visible output. The turn records carry the count of thinking tokens, and the text itself is not in them.</p><p class="x2f"><span class="x2l">On record</span><b>29.9%</b>of the tokens written in threads were thinking: 6,343,644 of 21,250,313. 358 of the 1,807 working turns used none.</p></article><article class="x2card" id="part-tools"><p class="x2k"><span>Hands</span><span class="x2tag m">Measured</span></p><h3>Tool use</h3><p class="x2p"><span class="x2l">Plain</span>By itself the model can only write text. To do anything, it writes a request such as &quot;run this command&quot; or &quot;search for this&quot;; the system carries it out and puts the result on the desk. Cricket picture: a batsman cannot walk off to fetch new gloves. He signals the dressing room, and the twelfth man runs them out.</p><p class="x2t"><span class="x2l">Technical</span>A tool call is a reply in a fixed format: a tool name and its arguments. The program around the model runs it, adds the result to the context and calls the model again. One working turn is a loop of such calls.</p><p class="x2f"><span class="x2l">On record</span><b>10.3 model calls</b>per working turn on average (18,572 calls in 1,807 turns, a lower bound); half of all turns made 3 or fewer. In the sample of 19 threads, each model call made 1.6 tool calls, against 2.3 in the first request.</p></article><article class="x2card" id="part-threads"><p class="x2k"><span>Many small brains</span><span class="x2tag m">Measured</span></p><h3>Parallel threads</h3><p class="x2p"><span class="x2l">Plain</span>No single AI ran through the project. Each thread was a separate copy with its own desk, and the main chat that handed out the work was another copy, replaced again and again. They never shared a desk. They shared the library. Picture 137 matches, each played by a fresh player handed the same team scorebook.</p><p class="x2t"><span class="x2l">Technical</span>Each thread is its own model session with its own context window. 30 main-chat sessions ran one after another, and each thread&#x27;s record names the session that started it. This page leaves that link out, and each session&#x27;s own size with it.</p><p class="x2f"><span class="x2l">On record</span><b>11 threads</b>were inside a recorded working turn at the same moment at the peak, against 1 for a single chat. That is a lower bound, because a turn that was cut off leaves no record.</p></article><article class="x2card" id="part-instructions"><p class="x2k"><span>The compass</span><span class="x2tag m">Measured</span></p><h3>Instructions</h3><p class="x2p"><span class="x2l">Plain</span>The founder&#x27;s rules steer every thread. They are written into the notes, so a rule given once in one thread is there for every later thread to read. Picture the captain&#x27;s standing orders pinned inside the dressing-room door.</p><p class="x2t"><span class="x2l">Technical</span>Instructions arrive in layers: the system prompt, the project&#x27;s instructions, rules kept in notes, then what is said in the thread. All of it is text in the context window. None of it changes the model.</p><p class="x2f"><span class="x2l">On record</span><b>75 dated rules</b>in 22 days, about 3.4 a day. A new thread&#x27;s first model call already carried about 107,000 tokens (median, threads started Dec 16 or later), against about 72,000 for threads started Dec 4 to 6.</p></article><article class="x2card" id="part-attention"><p class="x2k"><span>The spotlight</span><span class="x2tag i">Illustration</span></p><h3>Attention</h3><p class="x2p"><span class="x2l">Plain</span>With the whole desk in view, something has to decide which lines matter for the next word. That is attention. Picture a torch moving over the desk in a dark room. No record shows where the torch points, so the pale band on the desk in Fig. 1 is a drawing and nothing more.</p><p class="x2t"><span class="x2l">Technical</span>Self-attention lets each position in the context weigh every other position when the model computes the next token, across many layers and heads. Those weights exist only inside a call and are not logged.</p><p class="x2f"><span class="x2l">On record</span><b>0 records</b>of attention exist in the 2,851 turn events read for this page, against 1,807 working turns that each used it. That is why this part is tagged Illustration.</p></article><article class="x2card" id="part-weights"><p class="x2k"><span>Bedrock that never moves</span><span class="x2tag i">Illustration</span></p><h3>Weights and training</h3><p class="x2p"><span class="x2l">Plain</span>Under everything sits what the model learned before the project began. Nothing in the 22 days changed it. Coin-toss picture: a cricket toss looks random, but someone who has watched a great many tosses, and learned how speed, flips and forces decide them, can call it far better than chance. The weights are that learned knowledge, used to call the next word. They were set in training and did not move during the match.</p><p class="x2t"><span class="x2l">Technical</span>A model&#x27;s parameters are fixed once training ends; running it does not update them. What the project gained is held outside the model, in notes, files and code.</p><p class="x2f"><span class="x2l">On record</span><b>5 models, none changed</b>Models A, B, C and D ran the threads, and model E, a smaller one, wrote alongside them in some turns. Which model wrote each turn is measured. That their weights stayed fixed is how such models are run, not something the records show, so the bedrock is a drawing.</p></article></div></section><section class="band night" id="thought"><div class="shead c"><div><p class="eyebrow">Fig. 2</p><h2>One Request, Slowed Down</h2><p class="sub">The first request, model call by model call.</p></div></div><div class="figplate" data-brain-figure="thought"><template shadowrootmode="open"><style>
+:host{display:block;color-scheme:dark;
+  --ground:#070707; --plate:#0a0d12; --card:#151a22; --card2:#121a24; --line:#2a3340; --line2:#1d2630;
+  --ink:#ffffff; --soft:#bfc6ce; --mute:#8d98a6; --faint:#6f7984;
+  --m1:#5da1e6; --m2:#c98420; --m3:#8d98a6; --loss:#d64550; --paper:#e9edf1; --accent:#acd0f4; --deep:#0e2a4a;
+  --f-display:"Roboto Flex","Source Sans 3",system-ui,sans-serif;
+  --f-text:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --gut:max(16px,3.2vw);
+  --bar:max(56px,calc(65*var(--u,1px)));          
+}
+@media(max-width:760px){:host{--bar:calc(50*var(--m,1px))}}
+*{box-sizing:border-box;min-width:0}
+.fig{color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.55;font-weight:400;font-style:normal;letter-spacing:normal;font-variation-settings:normal;text-align:left;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+p{margin:0 0 12px;max-width:70ch;color:var(--soft)}
+a{color:var(--accent)}
+h3{font-family:var(--f-display);margin:0;font-weight:560;text-wrap:balance;font-size:19px;line-height:1.25;font-variation-settings:"wdth" 112}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 110}
+.plate,.co,.k{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-variation-settings:"wdth" 112;color:var(--mute)}
+.plate b{color:var(--accent);font-weight:600}
+button,select,input{font-family:var(--f-text);font-size:15px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.tag{display:inline-block;font-family:var(--f-display);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.tag.m{background:var(--deep);color:var(--accent);border:1px solid #145a96}
+.tag.i{border:1px dashed var(--mute);color:var(--soft)}
+.cap{max-width:78ch;font-size:16.5px;margin-bottom:16px}
+.cap .tag{margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card .k{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 8px;max-width:none}
+.panel{background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel svg{display:block;width:100%}
+.panel h3{margin-bottom:4px}
+.tlbox{margin-top:14px;background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#081a2e;border-color:var(--accent);font-weight:600}
+.btn[aria-pressed=true]{background:var(--deep);border-color:var(--accent);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute);margin-top:12px}
+.legend.key1{margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.sw.ring{background:none;border:2px solid var(--m1)}
+.sw.sq{border-radius:2px}
+.sw.ring.dash{border-style:dashed}
+.sw.sq.hatch{background:repeating-linear-gradient(45deg,var(--m2) 0 2px,transparent 2px 4px);border:1px solid var(--m2)}
+.sub{font-size:14.5px;color:var(--mute);max-width:86ch}
+.sub b{color:var(--soft);font-weight:600}
+svg text{font-family:var(--f-display);font-size:11.5px;fill:#8d98a6;font-variation-settings:"wdth" 106}
+svg text.hi{fill:#ffffff}
+svg text.halo{paint-order:stroke;stroke:#0a0d12;stroke-width:4px;stroke-linejoin:round}
+select.pick{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+.lab{font-family:var(--f-display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block}
+.err{padding:14px;border:1px solid var(--loss);border-radius:10px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:1020px){.two{grid-template-columns:minmax(0,1fr)}}
+.step .when{font-family:var(--f-display);font-size:30px;line-height:1;font-weight:560;font-variation-settings:"wdth" 120}
+.step .when small{font-size:15px;color:var(--mute);font-weight:400;font-family:var(--f-text);font-variation-settings:normal}
+.step ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.step ol>li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.step ol>li>b{font-family:var(--f-display);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;padding-top:3px}
+.step ol>li.off{opacity:.45}
+.step ol>li ul{margin:0;padding-left:16px}
+.step ol>li ul b{color:var(--ink);font-weight:600}
+.rowbtn{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.totals div{border-top:1px solid var(--line);padding-top:8px;font-size:14.5px;color:var(--mute)}
+.totals .num{display:block;font-size:26px;color:var(--ink);font-weight:560;line-height:1.15}
+</style>
+<div class="fig" data-fig="thought"><div class="wrap">
+  <p class="cap"><span class="tag m">Measured</span> Dec 4. The first request was a research task: survey a field and draw a first map of it. What followed took 31 model calls, each one a full read of the desk and one reply, and 71 tool calls in 391 seconds. Step through it.</p>
+  <div class="two">
+    <div class="panel">
+      <svg id="rp" role="img" aria-label="For each of the 31 model calls: thinking time, tokens on the desk split into re-read and new, and tool calls"></svg>
+      <div class="legend">
+        <span><i class="sw sq" style="background:#4a5563"></i>re-read from cache: what was already on the desk</span>
+        <span><i class="sw sq" style="background:var(--paper)"></i>new since the call before</span>
+        <span><i class="sw sq" style="background:var(--accent)"></i>thinking time</span>
+        <span><i class="sw" style="background:var(--soft)"></i>one tool call</span>
+      </div>
+    </div>
+    <div class="panel step" aria-live="polite">
+      <p class="plate" style="margin:0 0 6px" id="rpN">Call 1 of 31</p>
+      <div class="when" id="rpWhen"></div>
+      <ol>
+        <li id="rpRead"><b>Read</b><span></span></li>
+        <li id="rpThink"><b>Think</b><span></span></li>
+        <li id="rpAct"><b>Act</b><span></span></li>
+        <li id="rpSay"><b>Reply</b><span></span></li>
+      </ol>
+      <div class="rowbtn">
+        <button class="btn" id="rpPrev">‹ Back</button>
+        <button class="btn pri" id="rpPlay" aria-pressed="false">▶ Play the calls</button>
+        <button class="btn" id="rpNext">Next ›</button>
+      </div>
+    </div>
+  </div>
+  <div class="totals">
+    <div><b class="num">69,924 → 174,797</b>tokens on the desk, first call to last, of a 500,000 limit. The desk was more than a tenth full before any work began.</div>
+    <div><b class="num">4.2 million</b>tokens re-read from cache over the 31 calls, to write 54,526 tokens (27,075 by model A and 27,451 by model E, a smaller one that wrote alongside): 77 read for each one written, against 232 across all threads, counted the same way. Model E re-read nothing; for model A alone the figure is 155.</div>
+    <div><b class="num">58.7 s</b>of thinking in 21 of the 31 calls, 15% of the 391 seconds. The longest, 26.6 s, came just before the diagram was drawn.</div>
+    <div><b class="num">2.3</b>tool calls per model call, against 1.6 in the sample of 19 later threads.</div>
+  </div>
+  <div class="two-exp">
+    <p class="plain"><span class="lab">Plain</span>To answer one request, the model went round the same loop 31 times: read everything on the desk again, think, then use a tool or write. Picture a timed test in which every answer begins with reading all the papers on the desk once more. By the last call the desk held two and a half times what it held at the first.</p>
+    <p class="tech"><span class="lab">Technical</span>One working turn of 31 model calls. Every call sent the full context again and the prompt cache supplied the part already seen, so the input grew from 69,924 to 174,797 tokens while each reply stayed small.</p>
+  </div>
+</div></div>
+</template></div></section><section class="band night" id="forget"><div class="shead c"><div><p class="eyebrow">Fig. 3</p><h2>How a Model Forgets</h2><p class="sub">Three ways things fall off, and what brings them back.</p></div></div><div class="figplate" data-brain-figure="forget"><template shadowrootmode="open"><style>
+:host{display:block;color-scheme:dark;
+  --ground:#070707; --plate:#0a0d12; --card:#151a22; --card2:#121a24; --line:#2a3340; --line2:#1d2630;
+  --ink:#ffffff; --soft:#bfc6ce; --mute:#8d98a6; --faint:#6f7984;
+  --m1:#5da1e6; --m2:#c98420; --m3:#8d98a6; --loss:#d64550; --paper:#e9edf1; --accent:#acd0f4; --deep:#0e2a4a;
+  --f-display:"Roboto Flex","Source Sans 3",system-ui,sans-serif;
+  --f-text:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --gut:max(16px,3.2vw);
+  --bar:max(56px,calc(65*var(--u,1px)));          
+}
+@media(max-width:760px){:host{--bar:calc(50*var(--m,1px))}}
+*{box-sizing:border-box;min-width:0}
+.fig{color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.55;font-weight:400;font-style:normal;letter-spacing:normal;font-variation-settings:normal;text-align:left;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+p{margin:0 0 12px;max-width:70ch;color:var(--soft)}
+a{color:var(--accent)}
+h3{font-family:var(--f-display);margin:0;font-weight:560;text-wrap:balance;font-size:19px;line-height:1.25;font-variation-settings:"wdth" 112}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 110}
+.plate,.co,.k{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-variation-settings:"wdth" 112;color:var(--mute)}
+.plate b{color:var(--accent);font-weight:600}
+button,select,input{font-family:var(--f-text);font-size:15px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.tag{display:inline-block;font-family:var(--f-display);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.tag.m{background:var(--deep);color:var(--accent);border:1px solid #145a96}
+.tag.i{border:1px dashed var(--mute);color:var(--soft)}
+.cap{max-width:78ch;font-size:16.5px;margin-bottom:16px}
+.cap .tag{margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card .k{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 8px;max-width:none}
+.panel{background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel svg{display:block;width:100%}
+.panel h3{margin-bottom:4px}
+.tlbox{margin-top:14px;background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#081a2e;border-color:var(--accent);font-weight:600}
+.btn[aria-pressed=true]{background:var(--deep);border-color:var(--accent);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute);margin-top:12px}
+.legend.key1{margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.sw.ring{background:none;border:2px solid var(--m1)}
+.sw.sq{border-radius:2px}
+.sw.ring.dash{border-style:dashed}
+.sw.sq.hatch{background:repeating-linear-gradient(45deg,var(--m2) 0 2px,transparent 2px 4px);border:1px solid var(--m2)}
+.sub{font-size:14.5px;color:var(--mute);max-width:86ch}
+.sub b{color:var(--soft);font-weight:600}
+svg text{font-family:var(--f-display);font-size:11.5px;fill:#8d98a6;font-variation-settings:"wdth" 106}
+svg text.hi{fill:#ffffff}
+svg text.halo{paint-order:stroke;stroke:#0a0d12;stroke-width:4px;stroke-linejoin:round}
+select.pick{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+.lab{font-family:var(--f-display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block}
+.err{padding:14px;border:1px solid var(--loss);border-radius:10px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel .cap2{font-size:14.5px;color:var(--mute);margin:6px 0 10px;max-width:none}
+.panel .cap2 b{color:var(--ink);font-weight:600}
+.panel .two-exp{display:grid;gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.panel .two-exp p{margin:0;font-size:14.5px;max-width:none}
+.panel .two-exp .plain{color:var(--ink)}
+.panel .two-exp .tech{color:var(--mute)}
+.hb{display:grid;gap:8px;margin-top:6px}
+.hb div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px;align-items:center;font-size:14.5px;color:var(--soft)}
+.hb .bar{grid-column:1/2;height:14px;background:var(--line2);border-radius:0 4px 4px 0;overflow:hidden}
+.hb .bar i{display:block;height:100%;background:var(--loss);border-radius:0 4px 4px 0}
+.hb .v{grid-row:span 2;text-align:right;font-size:20px;color:var(--ink)}
+</style>
+<div class="fig" data-fig="forget"><div class="wrap">
+  <p class="cap"><span class="tag m">Measured</span> A desk about three-quarters full gets cleared. A long note loads only its beginning. A new thread starts with none of the last thread's desk. The fourth panel is a test of what search recovers.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>1. A desk three-quarters full is cleared</h3>
+      <p class="cap2">Tokens on one thread's desk: the last reading of each day, rounded to the nearest 1,000, and the count just before and just after each clearing, as recorded. Every red drop is a clearing. Points are evenly spaced, not placed by time. <label>Thread <select class="pick" id="sawPick" aria-label="Thread to show"></select></label></p>
+      <svg id="saw" role="img" aria-label="Sawtooth: one thread's context filling up and dropping at each clearing"></svg>
+      <div class="two-exp">
+        <p class="plain"><span class="lab">Plain</span>The scorecard picture: at each red drop the model kept a summary and let the detail go. It still knows the score. It no longer knows how each ball moved.</p>
+        <p class="tech"><span class="lab">Technical</span>143 clearings in 44 of 135 threads, each with a marker in the record that gives the count before and after. Before: 385,207 tokens (median; range 321,510 to 433,510), against a limit of 500,000; 117 of the 143 began at or above the set size of 384,000. After: 50,302 (26,179 to 113,660).</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>2. A note loads only its first 4,096 bytes</h3>
+      <p class="cap2">All 134 notes, longest first. Pale: the first 4,096 bytes, which load when a note is recalled. Red: the rest, which stays out unless the whole note is opened.</p>
+      <svg id="cut" role="img" aria-label="Bar for each note: bytes within the first 4,096 and bytes past it"></svg>
+      <div class="two-exp">
+        <p class="plain"><span class="lab">Plain</span>Like reading only the first page of each chapter. <b>45 of 134 notes</b> run past the first page.</p>
+        <p class="tech"><span class="lab">Technical</span>36.5% of all the bytes sit beyond the cut (240,451 of 658,323), down from 42.7% in a snapshot taken on Dec 23, when there were 83 notes.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>3. A new thread starts without the last one's desk</h3>
+      <p class="cap2">Tokens already on the desk at a new thread's first model call. One dot per day: the median over the threads started that day, and a larger dot for more threads. A day with fewer than three new threads has no dot. Nothing here comes from an earlier thread's desk.</p>
+      <svg id="birth" role="img" aria-label="Dots: the median tokens on the desk at a new thread's first model call, for each start date"></svg>
+      <div class="two-exp">
+        <p class="plain"><span class="lab">Plain</span>Each new player walks out with the standing orders and the contents page of the scorebook, but with nothing from the last player's innings.</p>
+        <p class="tech"><span class="lab">Technical</span>The median first reading grew from about 72,000 tokens (threads started Dec 4 to 6, 15 threads) to about 107,000 (Dec 16 on, 80 threads). The record gives only the total, for the 121 threads where it holds one. The two lines are those two medians. Like each day's dot, they are rounded to the nearest 1,000.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>4. What search brings back</h3>
+      <p class="cap2">Facts missed out of 100 questions, with 4,096 bytes loaded per answer. Lower is better. Test of Dec 23 on the 83 notes in that day's snapshot.</p>
+      <div class="hb" id="mem200"></div>
+      <div class="two-exp">
+        <p class="plain"><span class="lab">Plain</span>For 49 of 100 questions, the fact needed was not within the first 4,096 bytes of the right note, which is all that loads. A search that reads the whole library missed 30.</p>
+        <p class="tech"><span class="lab">Technical</span>Best search against plain loading: 30 against 49 facts missed out of 100, p = 0.014. If the two were equally good, a gap this large would turn up about 1 time in 70. Between the best search (30) and a tuned keyword search (32) the gap is within chance.</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+</template></div></section><section class="band white" id="numbers"><div class="shead c"><div><p class="eyebrow">Measured</p><h2>The 22 Days in Numbers</h2><p class="sub">Every number with its unit and what it is compared with.</p></div></div><div class="ctext left"><p>In plain words: for every piece of a word that the AI wrote, it read 258 pieces that were already on its desk. Picture a student in a timed test who reads the whole question paper again before writing each new line. A desk that was about three-quarters full was cleared 143 times, and each time a short summary took the place of the detail. What lasted from one thread to the next was what had been written down: the 134 notes and the project&#x27;s files.</p></div><div class="kf"><table><caption>Key facts, Dec 4 to Dec 26, 2026</caption><thead><tr><th scope="col">What</th><th scope="col">Number</th><th scope="col">Compared with</th></tr></thead><tbody><tr><th scope="row">Separate sessions</th><td class="v">167</td><td>137 threads and 30 main-chat sessions, against 1 for a single chat.</td></tr><tr><th scope="row">Working turns</th><td class="v">1,807</td><td>Out of 2,851 turn events; the other 1,044 were bookkeeping with no model call.</td></tr><tr><th scope="row">Model calls, at least</th><td class="v">18,572</td><td>10.3 per working turn on average; half of all turns made 3 or fewer.</td></tr><tr><th scope="row">Hours inside working turns</th><td class="v">110.6 h</td><td>Added across threads. At least one thread was in a turn for 79.7 hours, about 15% of the 22 days.</td></tr><tr><th scope="row">Most threads working at once</th><td class="v">11</td><td>Inside a recorded working turn at the same moment, against 1 for a single chat. A lower bound: a turn that was cut off leaves no record.</td></tr><tr><th scope="row">Tokens written</th><td class="v">22.6 million</td><td>21.25 million in threads and 1.38 million in the main chat: about 1.0 million a day over the 22 days.</td></tr><tr><th scope="row">Tokens re-read from cache</th><td class="v">5.84 billion</td><td>258 re-read for each token written: 232 in threads and 663 in the main chat.</td></tr><tr><th scope="row">Input that came from the cache</th><td class="v">97.1%</td><td>Share of the 6.01 billion tokens taken in.</td></tr><tr><th scope="row">Thinking in the tokens written</th><td class="v">29.9%</td><td>6,343,644 of the 21,250,313 tokens written in threads.</td></tr><tr><th scope="row">Wait for the first token of a turn</th><td class="v">2.4 s</td><td>Median of 1,805 turns; one in ten took longer than 8.4 s.</td></tr><tr><th scope="row">Clearings of a desk about three-quarters full</th><td class="v">143</td><td>In 44 of 135 threads, 27 of them in the thread that wrote the most. 117 began at or above 384,000 tokens, against a limit of 500,000.</td></tr><tr><th scope="row">Tokens taken off desks by clearings</th><td class="v">47.7 million</td><td>Against 17.5 million tokens those 44 threads wrote: a desk holds what was read as well as what was written.</td></tr><tr><th scope="row">Tokens written in cut-off turns</th><td class="v">3.5 million</td><td>16.4% of the 21.3 million written in threads; only the totals are on record.</td></tr><tr><th scope="row">Notes in the library</th><td class="v">134</td><td>658,323 bytes on Dec 26, against 83 notes and 441,453 bytes on Dec 23.</td></tr><tr><th scope="row">Note bytes past the first 4,096</th><td class="v">36.5%</td><td>240,451 of 658,323 bytes, against 42.7% on Dec 23. A recalled note loads only its first 4,096 bytes.</td></tr><tr><th scope="row">Facts missed in the recall test</th><td class="v">30 of 100</td><td>Best search tested, against 49 of 100 with plain loading of the first 4,096 bytes; 4,096 bytes loaded per answer, test of Dec 23, p = 0.014.</td></tr><tr><th scope="row">Standing rules from the founder</th><td class="v">75</td><td>In 22 days, about 3.4 a day. Nine are shown in short plain words written for this page; the rest as a date and a count.</td></tr><tr><th scope="row">Values read twice that disagreed</th><td class="v">0</td><td>Out of 2,578 values in 37 of the threads (the tokens written in a turn, and the tokens on the desk at its end), read by two separate passes and compared turn by turn.</td></tr></tbody></table><p class="src">Source: the session records of 136 of 137 threads and all 30 main-chat sessions, read on December 26, 2026. Dates are calendar days in Eastern time, and no time of day is given. The records run from December 4 to December 26, which this page calls 22 days: they touch 23 calendar dates, of which the first and the last are part days.</p></div></section><section class="band tint" id="terms"><div class="shead c"><div><p class="eyebrow">Glossary</p><h2>The AI Words Used Here</h2></div></div><div class="sgrid"><div><dl><dt>Token</dt><dd>A piece of a word; the unit a model reads and writes in. Sizes on this page are in tokens unless they say bytes.</dd></dl><dl><dt>Model call</dt><dd>One run of the model: it reads the whole context and writes one reply. Fig. 2 shows 31 of them.</dd></dl><dl><dt>Context window</dt><dd>Everything the model can read in one call. The desk. Here it holds 500,000 tokens.</dd></dl><dl><dt>Prompt cache</dt><dd>A saved copy of context the model has already read, so reading it again is quick. The source of the 5.84 billion re-read tokens.</dd></dl><dl><dt>Turn</dt><dd>Everything from one request to the next pause: often many model calls and tool calls. 1,807 finished working turns here.</dd></dl><dl><dt>Compaction</dt><dd>Replacing a context that has grown to a set size with a summary of it. The desk being cleared; 143 times here.</dd></dl></div><div><dl><dt>Extended thinking</dt><dd>Private reasoning the model writes before its visible reply. The pulses.</dd></dl><dl><dt>Tool call</dt><dd>A request, written in a fixed format, to run something: a command, a search, a file read. The hands.</dd></dl><dl><dt>Thread and session</dt><dd>A model working in a loop of calls and tools toward a goal. Each thread here is one session with its own context.</dd></dl><dl><dt>Cut-off turn</dt><dd>A turn that stopped before it finished. It leaves no record of its own; the next finished turn&#x27;s counters carry its tokens.</dd></dl><dl><dt>Byte</dt><dd>One character of plain English text. Note sizes here are in bytes, and a recalled note loads only its first 4,096.</dd></dl><dl><dt>Instructions</dt><dd>Standing text placed at the start of the context. The compass.</dd></dl></div><div><dl><dt>Memory and retrieval</dt><dd>Notes kept outside the model and read back in when needed. The library.</dd></dl><dl><dt>Attention</dt><dd>The step inside the model that weighs every token in the context against every other. The spotlight; not recorded.</dd></dl><dl><dt>Weights</dt><dd>The numbers that make up the model, set in training. The bedrock; unchanged by this project.</dd></dl><dl><dt>Time to first token</dt><dd>The wait between a request and the first piece of the reply. Median 2.4 s here.</dd></dl><dl><dt>Median</dt><dd>The middle value when a set is lined up in order: half are smaller and half are larger.</dd></dl><dl><dt>p value</dt><dd>The chance of seeing a gap at least this large if the two things compared were really equally good. Fig. 3 gives one.</dd></dl></div></div></section><section class="band white" id="method"><div class="shead c"><div><p class="eyebrow">Sources, checks and gaps</p><h2>How This Was Built</h2></div></div><div class="sgrid"><div><dl><dt>What was read</dt><dd>The session record of every thread and main-chat session that could be found: 166 records.</dd><dd>Every turn event of 135 threads: 2,851 events.</dd><dd>Every clearing marker: 155, each checked against its own running total. 143 are the thread clearings counted here; 10 were in the main chat and 2 came after the last reading.</dd><dd>The size and save dates of all 134 project notes on Dec 26.</dd><dd>The first request in full, and a tool tally for a sample of 19 threads.</dd><dd>Token counts are as recorded; nothing is estimated from text length.</dd></dl><dl><dt>What is drawn, not measured</dt><dd>Inside a day, nothing is placed by time, because the page works in whole days. During play a day&#x27;s tokens are counted up evenly, a thread&#x27;s clearings are spaced evenly, each thread that wrote that day pulses once at a drawn moment, and a white ring opens around a desk on the day its thread starts.</dd><dd>A disc holds still across days on which its thread did nothing, and otherwise moves in a straight line from one count on record to the next. In its first day a desk is drawn filling from empty.</dd><dd>A ring is brighter the more recently its thread wrote, and a pulse is stronger the more its thread wrote that day. Neither shows thinking: thinking tokens are counted for the 22 days as a whole only.</dd><dd>Days on which no thread wrote play 6 times faster than the others.</dd><dd>The smallest notes are drawn a little larger than their true size so they can be seen.</dd><dd>Of the main-chat sessions, the newest one begun is the one drawn lit. Each is drawn level with the desks of the threads that started on the day it began, then moved just far enough from its neighbours that the diamonds do not touch; which session started which thread is not shown.</dd></dl><dl><dt>What is missing</dt><dd>One thread&#x27;s record could not be found. It is drawn as a grey ring with a line through it.</dd><dd>Turns that were cut off left no record of their own: 3.5 million tokens are known only as totals.</dd><dd>The text of the model&#x27;s thinking is not in the records, and attention and weights cannot be seen at all.</dd><dd>Only each note&#x27;s last save is kept, so at every moment the real library was at least as full as the one drawn.</dd><dd>Tool use is counted in a sample of 19 threads that holds 3.3% of the tokens written; the biggest threads are not in it.</dd></dl></div><div><dl><dt>What was left out on purpose</dt><dd>Thread names, note names and the founder&#x27;s own wording of the rules. Nine rules are given in short plain words written for this page, and none of the nine names a kind of work.</dd><dd>Every time of day, and who or what started each working turn. That includes when on December 4 the records begin, when on December 26 they end, and how many hours lie between. Each thread&#x27;s work is added up by the day, and a rule or a main-chat session is dated by the day alone. Inside a day nothing is listed in order of time: threads are numbered by the day they started and then from the one that wrote most to the one that wrote least, and notes by the day of their first save and then by size, going by the numbers on this page alone. Only the steps of one thread&#x27;s own work, and the main-chat sessions, keep their order.</dd><dd>Which main-chat session started which thread, how many threads each session started, how much each session wrote or re-read, and which model it ran on. A session is shown by the day it began and nothing else, and what the sessions wrote is given as one total. The sessions are listed in the order they ran, so the link would place the start of a thread more finely than by the day, and a session&#x27;s size would help a reader to guess the link.</dd><dd>Exact token counts for one thread or for one day. What a thread wrote is rounded to the nearest 5,000, and shown as &quot;under 5,000&quot; below that. So is what each model wrote on a day, and a day&#x27;s bar in Fig. 1 is the sum of those rounded counts. Desk readings are rounded to the nearest 1,000: each thread&#x27;s last reading of a day, and every median first reading, whether for the threads started on one day or for the two runs of days quoted, each a median over three threads or more. Thinking tokens are counted for the 22 days as a whole only, and so is every exact token total. Two things are shown as recorded: the first request, which Fig. 2 replays call by call with its seconds of thinking, and the count on a desk just before and just after each clearing. How long a clearing took is not shown.</dd><dd>What kind of work each thread and each note was for. Two threads are described: the first request, in one line in Fig. 2, and the thread that read the records for this page.</dd><dd>Anything about people or money, and what any message, document or file said. Fig. 2 gives each step of the first request in general words written for this page.</dd><dd>What the tool calls shown as &quot;Everything else&quot; in Fig. 1 were. Three small kinds of call are added together there, and their make-up is not listed.</dd><dd>The names of the AI models and of their maker. The five models are called A to E here.</dd></dl><dl><dt>What a reader can still work out</dt><dd>The rhythm of the work. Fig. 1 shows the days on which nothing was written, the busiest days, and how many threads were started on each day. The days on which more threads wrote tend to be the days on which the founder himself wrote more, and the date of a rule is a day on which he gave one.</dd><dd>Roughly how large each thread grew, on which days it wrote, and which model ran it on each of them, which a reader may take as a sign of how hard the job was thought to be. Threads started on one day that grew alike stand out as a group, though not what the group was for.</dd><dd>Something of the time of day, although none is given. Work that goes on past the end of a day is counted, from its next turn on, with the day after. So a thread that wrote on two days in a row is more likely than the others to have been at work late on the first of them and early on the second, and a thread that also wrote on the day after it started is more likely to have started late in the day. A reader may carry that over to the founder himself. Where a thread wrote on two days in a row, he is more likely to have written in it late on the first of them, and where many threads wrote on both of two days in a row, it is somewhat more likely than where few or none did that he was writing late on the first. Whether he was, on any day, is not shown. Writing takes time as well, so a thread that wrote millions of tokens in one day was at work for many hours of it. One thread did: about 3.8 million tokens in turns that began on December 25. The order that is kept says a little as well. Of several main-chat sessions begun on one day, the first began earlier in that day than the last, and of several clearings of one desk counted on one day, the first came before the last.</dd><dd>Which work came without a new message from the founder, and which with one. A day on which a thread wrote under 5,000 tokens usually held no message from the founder himself. The reverse holds for the large threads: the more a thread re-read and the more days it wrote on, the more likely it is that he wrote in it himself. What stopped a cut-off turn is not on record, so a reader can only guess whether a new message did. A small job that was repeated daily shows as small threads that look alike: several on its first day, then one started on each day after. A job like that usually runs at a set hour, so those threads probably began at the same hour each day; the hour is not shown.</dd><dd>Which thread may have drafted something public. Fig. 1 marks the days on which the Covalent website had a front page, so a thread that wrote on those days can be guessed at. The Covalent website prints a time of day beside the stories on its front page, and a reader can set that time beside the thread they guess at.</dd><dd>On which day each thread, note, rule and main-chat session began, and the order in which the main-chat sessions ran. Three things follow from that order. A session followed by another that began on the same day also ended on that day. No session ran between the last one begun on a day and the next, so that last one may have run on into a later day; whether it did is not shown, except that the last one begun on December 6 must have, because it started the one thread that began on December 7. And a thread was started by a session that began on the day the thread started, or by the last session begun before that day: where there is only one such session, as for the threads started on December 4 and for the one thread that started on a day when no session began, the link is certain. Elsewhere the hint about late starts helps a reader to guess: a thread that also wrote on the day after it started was more likely started by the last session begun on its first day. Also roughly which threads the tool sample covers, because the sample is described.</dd><dd>What the tokens would cost at the models&#x27; public list prices. This page gives no cost.</dd><dd>What is exact by design: each note&#x27;s size and which notes it names, on December 26 and, for the 14 notes saved again after the December 23 snapshot, in that snapshot too; whether the index says to read a note before a kind of work, though not which kind; each clearing&#x27;s two counts; every step of the first request; and the totals for the whole 22 days and for the tool sample.</dd></dl></div></div><p class="footnote">This page is an independent account of one project&#x27;s own records. It is not affiliated with the maker of the AI models it describes, or endorsed by it.</p><div class="cta"><a class="pill btn sm" href="visualizations.html">Visualizations</a></div></section></main><footer><div class="cols"><div><h3>Mohammad Asghar</h3><a href="index.html">Home</a><a href="about.html">About</a><a href="mailto:masghar@alumni.colgate.edu">Email</a></div><div><h3>Writing</h3><a href="articles.html">Articles</a><a href="visualizations.html">Visualizations</a><a href="inside-an-ais-brain.html">Inside an AI&#x27;s Brain</a></div><div><h3>Covalent</h3><a href="https://covalentnpu.com/" target="_blank" rel="noopener">covalentnpu.com</a><a href="https://covalentnpu.com/founder.html" target="_blank" rel="noopener">Founder page</a><a href="https://covalentnpu.com/headlines.html" target="_blank" rel="noopener">Headlines</a></div><div><h3>About this website</h3><p>Articles and visualizations by Mohammad Asghar, founder of Covalent.</p></div></div><div class="copy">© 2026 Mohammad Asghar · New York City</div></footer>
+
+<script src="brain-figure.js" defer></script>
+</body>
+</html>
